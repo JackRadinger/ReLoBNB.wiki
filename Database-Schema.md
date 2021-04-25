@@ -59,5 +59,5 @@ rating | integer | not null
 comment | text | not null
 
 * belongsToMany Users
-* belongsToOne Spot
+* hasOne Spots
 
