@@ -2,7 +2,7 @@
 
 This example will be based off of [airbnb](airbnb.com).
 
-ReLoBNB is a web app that helps people who are relocating find low cost living.
+ReLoBNB is a web app that helps people, who are relocating, find low cost living.
 
 ## [Feature List]
 
