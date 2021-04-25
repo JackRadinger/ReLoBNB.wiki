@@ -1,75 +1,63 @@
-![image of schema](https://github.com/huang-alvin/Food-Reads/blob/main/resources/schema-finalized.png)
+![image of schema](https://github.com/JackRadinger/ReLoBNB/blob/main/resources/ReLobnb.png)
 
 ## Users
 column name | data type | constraints
 -----------|-------------|-----------
 id | integer | not null, Primary Key
-name | varchar | not null, unique
+firstName | varchar | not null
+lastName | varchar | not null
 email | varchar | not null, unique
+imgUrl | varchar | not null
 hashed-password | varchar | not null
 
-* hasMany Review
-* hasMany Comment
-* hasMany Bookshelf
-
-
-
-## Bookshelves
-column name | data type | constraints
------------|-------------|-----------
-id | integer | not null, Primary Key
-userId|integer|not null, Foreign Key
-status| text | not null
-
-* belongsTo Users
-* belongsToMany Books through Shelves
-
-## Shelves
-column name | data type | constraints
------------|-------------|-----------
-id | integer | not null, Primary Key
-bookId| integer| not null, Foreign Key
-bookshelfId|integer| not null, Foreign Key
-* belongsTo Bookshelves
-
-## Books
-column name | data type | constraints
------------|-------------|-----------
-id | integer | not null, Primary Key
-name|varchar| not null
-cover|text|not null
-author|varchar|not null
-publisher|varchar | not null
-description| text| not null
-pages|integer|not null
-description| text | not null
-date published | date | not null
-
-* belongsToMany Bookshelves through Shelf
 * hasMany Reviews
-* hasMany Comments
+* hasMany Bookings
+* hasMany Spots
 
 
 
-## Review
+## Spots
 column name | data type | constraints
 -----------|-------------|-----------
 id | integer | not null, Primary Key
-userId|integer|not null, Foreign Key
-bookId|integer|not null, Foreign Key
-rating|integer|not null
+title | varchar | not null
+cost | numeric | not null
+description | text | not null
+address | string | not null
+city | string | not null
+state | string | not null
+zip | numeric | not null
+country | string | not null
+ownerId | int | not null
+createdAt | timestamp | not null
 
 * belongsTo Users
-* belongsTo Books
 
-## Comments (BONUS)
+
+
+## Bookings
 column name | data type | constraints
 -----------|-------------|-----------
 id | integer | not null, Primary Key
-userId|integer|not null, Foreign Key
-bookId|integer|not null, Foreign Key
-parentCommentId|integer|
+bookerId | integer | not null
+spotId | int | not null
+startDate | datetime | not null
+endDate | datetime | not null
+
+* belongsTo Users
+* hasOne Spots
+
+
+
+## Reviews
+column name | data type | constraints
+-----------|-------------|-----------
+id | integer | not null, Primary Key
+ownerId | integer | not null
+spotId | integer | not null
+rating | integer | not null
 comment | text | not null
 
-* belongsTo Users
-* belongsTo Books
+* belongsToMany Users
+* belongsToOne Spot
+
